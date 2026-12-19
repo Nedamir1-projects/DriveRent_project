@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ========================================================================= -->
+<!-- Блок: Импорты JavaFX-классов для панели клиента -->
+<!-- ========================================================================= -->
+<!-- Импортируем класс отступов Insets -->
+<?import javafx.geometry.Insets?>
+<!-- Импортируем элементы управления JavaFX -->
+<?import javafx.scene.control.*?>
+<!-- Импортируем контейнеры компоновки JavaFX -->
+<?import javafx.scene.layout.*?>
+
+<!-- ========================================================================= -->
+<!-- Блок: Корневая разметка панели клиента (BorderPane) -->
+<!-- ========================================================================= -->
+<!-- Корневой контейнер с привязкой к контроллеру DashboardController -->
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.driverent.controllers.DashboardController" styleClass="page">
+
+    <!-- ========================================================================= -->
+    <!-- Блок: Левая боковая панель навигации клиента (Sidebar) -->
+    <!-- ========================================================================= -->
+    <!-- Левая область BorderPane для меню -->
+    <left>
+        <!-- Вертикальная боковая панель фиксированной ширины 224px -->
+        <VBox styleClass="sidebar" prefWidth="224" minWidth="224" maxWidth="224" spacing="4">
+            <!-- Логотип и название бренда DriveRent -->
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="sidebar-brand">
+                <!-- Иконка-буква логотипа -->
+                <Label text="D" styleClass="logo-mark"/>
+                <!-- Название приложения -->
+                <Label text="DriveRent" styleClass="brand-light"/>
+            </HBox>
+
+            <!-- Определяем группу переключателей для пунктов бокового меню -->
+            <fx:define>
+                <!-- Группа nav обеспечивает активность только одной вкладки -->
+                <ToggleGroup fx:id="nav"/>
+            </fx:define>
+
+            <!-- Кнопка перехода к обзору (индекс 0, активна по умолчанию) -->
+            <ToggleButton text="Overview" toggleGroup="$nav" selected="true" userData="0" styleClass="nav-item" maxWidth="Infinity"/>
+            <!-- Кнопка перехода к каталогу автомобилей (индекс 1) -->
+            <ToggleButton text="Browse cars" toggleGroup="$nav" userData="1" styleClass="nav-item" maxWidth="Infinity"/>
+            <!-- Кнопка перехода к личным арендам клиента (индекс 2) -->
+            <ToggleButton text="My rentals" toggleGroup="$nav" userData="2" styleClass="nav-item" maxWidth="Infinity"/>
+
+            <!-- Гибкий разделитель, прижимающий профиль и выход вниз -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Блок профиля текущего клиента -->
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="sidebar-user">
+                <!-- Круглый аватар с первой буквой имени -->
+                <Label fx:id="avatar" styleClass="avatar-dark"/>
+                <!-- Вертикальный контейнер имени и роли -->
+                <VBox spacing="1">
+                    <!-- Метка имени пользователя -->
+                    <Label fx:id="username" styleClass="sidebar-name"/>
+                    <!-- Метка роли пользователя -->
+                    <Label fx:id="role" styleClass="sidebar-role"/>
+                </VBox>
+            </HBox>
+
+            <!-- Кнопка выхода из аккаунта -->
+            <Button text="Log out" onAction="#logout" styleClass="ghost" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+
+    <!-- ========================================================================= -->
+    <!-- Блок: Центральная область с переключаемыми экранами клиента -->
+    <!-- ========================================================================= -->
+    <!-- Центральная область BorderPane -->
+    <center>
+        <!-- Контейнер наложения экранов клиента -->
+        <StackPane fx:id="views">
+
+            <!-- ========================================================================= -->
+            <!-- Блок: Экран 0 — Личный обзор и статистика аренд -->
+            <!-- ========================================================================= -->
+            <!-- Контейнер страницы обзора -->
+            <VBox spacing="22" styleClass="page">
+                <!-- Внутренние отступы страницы -->
+                <padding>
+                    <!-- Отступы по краям -->
+                    <Insets top="32" right="36" bottom="28" left="36"/>
+                </padding>
+
+                <!-- Приветственный заголовок и подзаголовок -->
+                <VBox spacing="4">
+                    <!-- Основной заголовок -->
+                    <Label text="Your next journey starts here" styleClass="title"/>
+                    <!-- Поясняющий подзаголовок -->
+                    <Label text="Browse available cars or review your reservations." styleClass="subtitle"/>
+                </VBox>
+
+                <!-- Ряд карточек статистики аренд клиента -->
+                <HBox spacing="16">
+                    <!-- Карточка общего количества аренд -->
+                    <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" spacing="6" styleClass="stat">
+                        <!-- Подпись показателя -->
+                        <Label text="Total rentals" styleClass="stat-label"/>
+                        <!-- Числовое значение -->
+                        <Label fx:id="totalRentals" text="0" styleClass="stat-value"/>
+                    </VBox>
+                    <!-- Карточка активных аренд -->
+                    <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" spacing="6" styleClass="stat">
+                        <!-- Подпись показателя -->
+                        <Label text="Active" styleClass="stat-label"/>
+                        <!-- Числовое значение -->
+                        <Label fx:id="activeRentals" text="0" styleClass="stat-value"/>
+                    </VBox>
+                    <!-- Карточка завершённых аренд -->
+                    <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" spacing="6" styleClass="stat">
+                        <!-- Подпись показателя -->
+                        <Label text="Completed" styleClass="stat-label"/>
+                        <!-- Числовое значение -->
+                        <Label fx:id="completedRentals" text="0" styleClass="stat-value"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Список последних аренд клиента -->
+                <VBox spacing="10" VBox.vgrow="ALWAYS">
+                    <!-- Заголовок списка -->
+                    <Label text="Recent rentals" styleClass="section-title"/>
+                    <!-- Список последних аренд, растягиваемый по высоте -->
+                    <ListView fx:id="recentRentals" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </VBox>
+
+            <!-- ========================================================================= -->
+            <!-- Блок: Подключаемые экраны 1 и 2 (Каталог машин и Мои аренды) -->
+            <!-- ========================================================================= -->
+            <!-- Экран 1: Каталог доступных автомобилей -->
+            <fx:include source="cars.fxml"/>
+            <!-- Экран 2: Личные аренды пользователя -->
+            <fx:include source="my-rentals.fxml"/>
+
+        </StackPane>
+    </center>
+</BorderPane>

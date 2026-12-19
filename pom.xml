@@ -1,0 +1,108 @@
+<!-- ========================================================================= -->
+<!-- Блок: Конфигурация Maven-проекта DriveRent (pom.xml) -->
+<!-- ========================================================================= -->
+<!-- Корневой элемент дескриптора проекта Maven -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <!-- ========================================================================= -->
+    <!-- Блок: Основные координаты проекта -->
+    <!-- ========================================================================= -->
+    <!-- Версия модели POM -->
+    <modelVersion>4.0.0</modelVersion>
+    <!-- Идентификатор группы (пакета) проекта -->
+    <groupId>com.driverent</groupId>
+    <!-- Идентификатор артефакта приложения -->
+    <artifactId>driverent</artifactId>
+    <!-- Текущая версия проекта -->
+    <version>1.0.0</version>
+
+    <!-- ========================================================================= -->
+    <!-- Блок: Свойства сборки и версии платформ -->
+    <!-- ========================================================================= -->
+    <!-- Общие параметры компиляции и версии библиотек -->
+    <properties>
+        <!-- Целевая версия Java 21 для компилятора -->
+        <maven.compiler.release>21</maven.compiler.release>
+        <!-- Кодировка исходных файлов UTF-8 -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Единая версия модулей JavaFX -->
+        <javafx.version>21.0.2</javafx.version>
+    </properties>
+
+    <!-- ========================================================================= -->
+    <!-- Блок: Зависимости приложения -->
+    <!-- ========================================================================= -->
+    <!-- Список внешних библиотек проекта -->
+    <dependencies>
+        <!-- Библиотека элементов управления JavaFX -->
+        <dependency>
+            <!-- Группа OpenJFX -->
+            <groupId>org.openjfx</groupId>
+            <!-- Артефакт javafx-controls -->
+            <artifactId>javafx-controls</artifactId>
+            <!-- Версия из свойства javafx.version -->
+            <version>${javafx.version}</version>
+        </dependency>
+
+        <!-- Библиотека поддержки FXML-разметки JavaFX -->
+        <dependency>
+            <!-- Группа OpenJFX -->
+            <groupId>org.openjfx</groupId>
+            <!-- Артефакт javafx-fxml -->
+            <artifactId>javafx-fxml</artifactId>
+            <!-- Версия из свойства javafx.version -->
+            <version>${javafx.version}</version>
+        </dependency>
+
+        <!-- JDBC-драйвер для локальной базы данных SQLite -->
+        <dependency>
+            <!-- Группа Xerial -->
+            <groupId>org.xerial</groupId>
+            <!-- Артефакт sqlite-jdbc -->
+            <artifactId>sqlite-jdbc</artifactId>
+            <!-- Версия драйвера SQLite -->
+            <version>3.50.3.0</version>
+        </dependency>
+    </dependencies>
+
+    <!-- ========================================================================= -->
+    <!-- Блок: Плагины сборки и запуска -->
+    <!-- ========================================================================= -->
+    <!-- Настройки процесса компиляции и запуска JavaFX -->
+    <build>
+        <!-- Список подключаемых плагинов Maven -->
+        <plugins>
+            <!-- Плагин компиляции Java-исходников -->
+            <plugin>
+                <!-- Стандартная группа плагинов Maven -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <!-- Плагин maven-compiler-plugin -->
+                <artifactId>maven-compiler-plugin</artifactId>
+                <!-- Версия плагина компилятора -->
+                <version>3.13.0</version>
+                <!-- Параметры компиляции -->
+                <configuration>
+                    <!-- Указываем целевой релиз Java 21 -->
+                    <release>21</release>
+                </configuration>
+            </plugin>
+
+            <!-- Плагин запуска приложения JavaFX командой mvn javafx:run -->
+            <plugin>
+                <!-- Группа плагина OpenJFX -->
+                <groupId>org.openjfx</groupId>
+                <!-- Плагин javafx-maven-plugin -->
+                <artifactId>javafx-maven-plugin</artifactId>
+                <!-- Версия плагина -->
+                <version>0.0.8</version>
+                <!-- Параметры запуска -->
+                <configuration>
+                    <!-- Главный класс входа в приложение -->
+                    <mainClass>com.driverent.Main</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

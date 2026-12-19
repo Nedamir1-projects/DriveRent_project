@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ========================================================================= -->
+<!-- Блок: Импорты JavaFX-классов для экрана каталога автомобилей -->
+<!-- ========================================================================= -->
+<!-- Импортируем класс отступов Insets -->
+<?import javafx.geometry.Insets?>
+<!-- Импортируем элементы управления JavaFX -->
+<?import javafx.scene.control.*?>
+<!-- Импортируем контейнеры компоновки JavaFX -->
+<?import javafx.scene.layout.*?>
+
+<!-- ========================================================================= -->
+<!-- Блок: Корневой контейнер экрана автомобилей (CarsController) -->
+<!-- ========================================================================= -->
+<!-- Вертикальный контейнер страницы каталога -->
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.driverent.controllers.CarsController" spacing="16" styleClass="page">
+
+    <!-- Внутренние отступы страницы -->
+    <padding>
+        <!-- Отступы по краям экрана -->
+        <Insets top="32" right="36" bottom="28" left="36"/>
+    </padding>
+
+    <!-- ========================================================================= -->
+    <!-- Блок: Шапка экрана и кнопка добавления автомобиля -->
+    <!-- ========================================================================= -->
+    <!-- Горизонтальная шапка с заголовком слева и кнопкой добавления справа -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <!-- Блок заголовка и пояснения -->
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <!-- Основной заголовок экрана -->
+            <Label text="Cars for every kind of trip" styleClass="title"/>
+            <!-- Подзаголовок экрана -->
+            <Label text="Select a vehicle to view details. Available cars are shown to customers." styleClass="subtitle"/>
+        </VBox>
+        <!-- Кнопка добавления нового автомобиля (видна только администратору) -->
+        <Button fx:id="addButton" text="Add vehicle" onAction="#add" styleClass="primary"/>
+    </HBox>
+
+    <!-- ========================================================================= -->
+    <!-- Блок: Строка поиска и панель фильтров -->
+    <!-- ========================================================================= -->
+    <!-- Панель текстового поиска -->
+    <HBox spacing="10">
+        <!-- Поле поиска по марке, модели или категории -->
+        <TextField fx:id="search" promptText="Search make, model or category" onAction="#search" HBox.hgrow="ALWAYS"/>
+        <!-- Кнопка запуска поиска -->
+        <Button text="Search" onAction="#search" styleClass="secondary"/>
+    </HBox>
+
+    <!-- Панель фильтрации по категории и диапазону цены -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <!-- Выпадающий список выбора категории -->
+        <ComboBox fx:id="category" promptText="Any category" prefWidth="170"/>
+        <!-- Поле минимальной суточной цены -->
+        <TextField fx:id="minPrice" promptText="Min per day" prefWidth="120"/>
+        <!-- Поле максимальной суточной цены -->
+        <TextField fx:id="maxPrice" promptText="Max per day" prefWidth="120"/>
+        <!-- Кнопка применения фильтров -->
+        <Button text="Apply filters" onAction="#filter" styleClass="secondary"/>
+        <!-- Кнопка сброса всех фильтров -->
+        <Button text="Reset filters" onAction="#resetFilters" styleClass="secondary"/>
+    </HBox>
+
+    <!-- ========================================================================= -->
+    <!-- Блок: Список автомобилей -->
+    <!-- ========================================================================= -->
+    <!-- Основной список автомобилей, растягиваемый по высоте -->
+    <ListView fx:id="carList" VBox.vgrow="ALWAYS" minHeight="240"/>
+
+    <!-- ========================================================================= -->
+    <!-- Блок: Нижняя панель действий над выбранным автомобилем -->
+    <!-- ========================================================================= -->
+    <!-- Горизонтальная панель кнопок действий -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <!-- Кнопка оформления аренды выбранного авто -->
+        <Button fx:id="rentButton" text="Rent selected" onAction="#reserve" styleClass="primary"/>
+        <!-- Кнопка просмотра подробной карточки автомобиля -->
+        <Button fx:id="detailsButton" text="Details" onAction="#details" styleClass="secondary"/>
+        <!-- Гибкий разделитель между клиентскими и админскими кнопками -->
+        <Region HBox.hgrow="ALWAYS"/>
+        <!-- Кнопка редактирования выбранного авто (только для администратора) -->
+        <Button fx:id="editButton" text="Edit selected" onAction="#edit" styleClass="secondary"/>
+        <!-- Кнопка удаления выбранного авто (только для администратора) -->
+        <Button fx:id="deleteButton" text="Delete" onAction="#delete" styleClass="danger"/>
+    </HBox>
+</VBox>

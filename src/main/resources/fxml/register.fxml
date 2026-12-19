@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ========================================================================= -->
+<!-- Блок: Импорты JavaFX-классов для экрана регистрации -->
+<!-- ========================================================================= -->
+<!-- Импортируем класс отступов Insets -->
+<?import javafx.geometry.Insets?>
+<!-- Импортируем элементы управления JavaFX -->
+<?import javafx.scene.control.*?>
+<!-- Импортируем контейнеры компоновки JavaFX -->
+<?import javafx.scene.layout.*?>
+
+<!-- ========================================================================= -->
+<!-- Блок: Двухколоночная разметка экрана регистрации (RegisterController) -->
+<!-- ========================================================================= -->
+<!-- Корневой горизонтальный контейнер: слева брендовая панель, справа форма регистрации -->
+<HBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.driverent.controllers.RegisterController">
+
+    <!-- ========================================================================= -->
+    <!-- Блок: Левая брендовая панель -->
+    <!-- ========================================================================= -->
+    <!-- Тёмная боковая панель с логотипом и описанием приложения -->
+    <VBox styleClass="auth-side" prefWidth="460" minWidth="340" maxWidth="520">
+        <!-- Внутренние отступы боковой панели -->
+        <padding>
+            <!-- Отступы по краям -->
+            <Insets top="40" right="44" bottom="44" left="44"/>
+        </padding>
+
+        <!-- Логотип и название бренда DriveRent -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <!-- Иконка-буква логотипа -->
+            <Label text="D" styleClass="logo-mark"/>
+            <!-- Название приложения -->
+            <Label text="DriveRent" styleClass="brand-light"/>
+        </HBox>
+
+        <!-- Гибкий разделитель для прижатия заголовка и подзаголовка к низу -->
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <!-- Заголовок брендовой панели -->
+        <Label text="Car rental management" styleClass="side-heading" wrapText="true"/>
+        <!-- Описание возможностей системы -->
+        <Label text="Fleet, reservations and customers in one application." styleClass="side-text" wrapText="true"/>
+    </VBox>
+
+    <!-- ========================================================================= -->
+    <!-- Блок: Правая часть с формой создания аккаунта -->
+    <!-- ========================================================================= -->
+    <!-- Центрирующий контейнер для формы регистрации -->
+    <StackPane HBox.hgrow="ALWAYS" styleClass="auth-main">
+        <!-- Вертикальная форма регистрации максимальной ширины 360px -->
+        <VBox maxWidth="360" maxHeight="-Infinity" spacing="6">
+            <!-- Заголовок формы регистрации -->
+            <Label text="Create your account" styleClass="title"/>
+            <!-- Поясняющий подзаголовок -->
+            <Label text="A few details, then you are ready to go." styleClass="subtitle"/>
+
+            <!-- Подпись поля имени пользователя -->
+            <Label text="Username" styleClass="field-label">
+                <!-- Внешний отступ сверху -->
+                <VBox.margin>
+                    <Insets top="20"/>
+                </VBox.margin>
+            </Label>
+            <!-- Поле ввода имени пользователя -->
+            <TextField fx:id="username"/>
+
+            <!-- Подпись поля электронной почты -->
+            <Label text="Email" styleClass="field-label">
+                <!-- Внешний отступ сверху -->
+                <VBox.margin>
+                    <Insets top="8"/>
+                </VBox.margin>
+            </Label>
+            <!-- Поле ввода электронной почты -->
+            <TextField fx:id="email"/>
+
+            <!-- Подпись поля пароля -->
+            <Label text="Password" styleClass="field-label">
+                <!-- Внешний отступ сверху -->
+                <VBox.margin>
+                    <Insets top="8"/>
+                </VBox.margin>
+            </Label>
+            <!-- Поле ввода пароля с подсказкой минимальной длины -->
+            <PasswordField fx:id="password" promptText="At least 8 characters"/>
+
+            <!-- Подпись поля подтверждения пароля -->
+            <Label text="Confirm password" styleClass="field-label">
+                <!-- Внешний отступ сверху -->
+                <VBox.margin>
+                    <Insets top="8"/>
+                </VBox.margin>
+            </Label>
+            <!-- Поле повторного ввода пароля -->
+            <PasswordField fx:id="confirm"/>
+
+            <!-- Метка для отображения ошибок валидации и регистрации -->
+            <Label fx:id="message" styleClass="error" wrapText="true">
+                <!-- Внешний отступ сверху -->
+                <VBox.margin>
+                    <Insets top="6"/>
+                </VBox.margin>
+            </Label>
+
+            <!-- Основная кнопка отправки формы регистрации -->
+            <Button text="Create account" onAction="#register" styleClass="primary" maxWidth="Infinity">
+                <!-- Внешний отступ сверху -->
+                <VBox.margin>
+                    <Insets top="8"/>
+                </VBox.margin>
+            </Button>
+
+            <!-- Ссылка возврата на экран входа -->
+            <HBox alignment="CENTER" spacing="4">
+                <!-- Внешний отступ сверху -->
+                <VBox.margin>
+                    <Insets top="14"/>
+                </VBox.margin>
+                <!-- Текст для уже зарегистрированных пользователей -->
+                <Label text="Already registered?" styleClass="subtitle"/>
+                <!-- Гиперссылка, вызывающая метод back() -->
+                <Hyperlink text="Sign in" onAction="#back"/>
+            </HBox>
+        </VBox>
+    </StackPane>
+</HBox>

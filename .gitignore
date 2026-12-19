@@ -1,0 +1,87 @@
+# =========================================================================
+# Блок: Сборка Maven и скомпилированные файлы Java
+# =========================================================================
+# Папка сборки Maven (классы, JAR, временные ресурсы)
+target/
+# Временные файлы плагина maven-release
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Скомпилированные классы и архивы
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+# Логи сбоев JVM и логи приложения
+hs_err_pid*
+replay_pid*
+*.log
+
+# =========================================================================
+# Блок: Локальная база данных SQLite и загруженные фото
+# =========================================================================
+# Файл локальной БД создаётся и заполняется автоматически при первом запуске
+driverent.db
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Локально загруженные фотографии автомобилей (оставляем только README.md)
+resources/images/cars/*
+!resources/images/cars/README.md
+
+# =========================================================================
+# Блок: Файлы IDE (IntelliJ IDEA, VS Code, Eclipse, NetBeans)
+# =========================================================================
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Visual Studio Code
+.vscode/
+
+# Eclipse
+.project
+.classpath
+.settings/
+.metadata/
+bin/
+
+# NetBeans
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# =========================================================================
+# Блок: Системные файлы ОС и локальные переменные окружения
+# =========================================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Переменные окружения и секреты
+.env
+.env.*

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ========================================================================= -->
+<!-- Блок: Импорты JavaFX-классов для формы автомобиля -->
+<!-- ========================================================================= -->
+<!-- Импортируем класс отступов Insets -->
+<?import javafx.geometry.Insets?>
+<!-- Импортируем элементы управления JavaFX -->
+<?import javafx.scene.control.*?>
+<!-- Импортируем контейнеры компоновки JavaFX -->
+<?import javafx.scene.layout.*?>
+
+<!-- ========================================================================= -->
+<!-- Блок: Корневой контейнер формы добавления/редактирования автомобиля -->
+<!-- ========================================================================= -->
+<!-- Вертикальный контейнер с привязкой к контроллеру CarFormController -->
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.driverent.controllers.CarFormController" spacing="16" prefWidth="540" styleClass="page">
+
+    <!-- Внутренние отступы формы -->
+    <padding>
+        <!-- Отступы по краям окна формы -->
+        <Insets top="26" right="28" bottom="26" left="28"/>
+    </padding>
+
+    <!-- Заголовок окна формы -->
+    <Label text="Vehicle details" styleClass="title"/>
+
+    <!-- ========================================================================= -->
+    <!-- Блок: Сетка полей ввода характеристик автомобиля -->
+    <!-- ========================================================================= -->
+    <!-- Двухколоночная сетка для подписей и полей формы -->
+    <GridPane hgap="14" vgap="12">
+        <!-- Настройка ширины колонок сетки -->
+        <columnConstraints>
+            <!-- Первая колонка для подписей фиксированной ширины 96px -->
+            <ColumnConstraints minWidth="96" prefWidth="96"/>
+            <!-- Вторая колонка для полей ввода растягивается на всё свободное место -->
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <!-- Строка 0: Марка автомобиля -->
+        <Label text="Brand" styleClass="field-label" GridPane.rowIndex="0"/>
+        <!-- Поле ввода марки -->
+        <TextField fx:id="brand" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <!-- Строка 1: Модель автомобиля -->
+        <Label text="Model" styleClass="field-label" GridPane.rowIndex="1"/>
+        <!-- Поле ввода модели -->
+        <TextField fx:id="model" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <!-- Строка 2: Категория автомобиля -->
+        <Label text="Category" styleClass="field-label" GridPane.rowIndex="2"/>
+        <!-- Поле ввода категории с подсказкой примеров -->
+        <TextField fx:id="category" promptText="SUV, Sedan, Convertible..." GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <!-- Строка 3: Год выпуска -->
+        <Label text="Year" styleClass="field-label" GridPane.rowIndex="3"/>
+        <!-- Поле ввода года выпуска -->
+        <TextField fx:id="year" promptText="2024" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <!-- Строка 4: Суточная стоимость аренды -->
+        <Label text="Daily price" styleClass="field-label" GridPane.rowIndex="4"/>
+        <!-- Поле ввода цены за день -->
+        <TextField fx:id="price" promptText="75.00" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <!-- Строка 5: Путь к фотографии и кнопка обзора -->
+        <Label text="Photo" styleClass="field-label" GridPane.rowIndex="5"/>
+        <!-- Горизонтальный контейнер поля пути и кнопки выбора файла -->
+        <HBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="5">
+            <!-- Поле пути к изображению или URL -->
+            <TextField fx:id="imagePath" promptText="Local image path or URL" HBox.hgrow="ALWAYS"/>
+            <!-- Кнопка открытия диалога выбора файла изображения -->
+            <Button text="Browse" onAction="#chooseImage" styleClass="secondary"/>
+        </HBox>
+
+        <!-- Строка 6: Подробное описание автомобиля -->
+        <Label text="Description" styleClass="field-label" GridPane.rowIndex="6" GridPane.valignment="TOP"/>
+        <!-- Многострочное текстовое поле описания -->
+        <TextArea fx:id="description" prefRowCount="3" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+    </GridPane>
+
+    <!-- ========================================================================= -->
+    <!-- Блок: Сообщение об ошибке и кнопки действий формы -->
+    <!-- ========================================================================= -->
+    <!-- Метка для вывода ошибок валидации и сохранения -->
+    <Label fx:id="message" styleClass="error" wrapText="true"/>
+
+    <!-- Панель кнопок отмены и сохранения справа -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <!-- Кнопка отмены редактирования -->
+        <Button text="Cancel" onAction="#cancel" styleClass="secondary"/>
+        <!-- Основная кнопка сохранения автомобиля -->
+        <Button text="Save vehicle" onAction="#save" styleClass="primary"/>
+    </HBox>
+</VBox>
